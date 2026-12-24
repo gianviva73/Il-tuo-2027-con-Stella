@@ -1,0 +1,1121 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>Il tuo 2027 con Stella — Digital Creator Lab</title>
+<style>
+  :root{
+    --bg:#070605; --panel:#12100c; --panel2:#1a1710;
+    --gold:#d4af37; --gold2:#f3d98b; --gold3:#9a7b24;
+    --cream:#f6ecd4; --muted:#c9b992; --line:rgba(212,175,55,.38);
+    --serif:Georgia,"Times New Roman",Times,serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; font-family:var(--sans); color:var(--cream); background:var(--bg);
+    padding-bottom:calc(84px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+    overflow-x:hidden;
+  }
+  /* festive photographic backdrop: warm bokeh glows, pure CSS */
+  .backdrop{position:fixed; inset:0; z-index:-2; background:
+    radial-gradient(560px 380px at 12% -4%, rgba(212,175,55,.28), transparent 62%),
+    radial-gradient(700px 460px at 96% 6%, rgba(255,214,120,.16), transparent 60%),
+    radial-gradient(820px 620px at 50% 112%, rgba(154,123,36,.22), transparent 62%),
+    linear-gradient(180deg,#0b0906 0%,#070605 46%,#0d0a06 100%);}
+  .bokeh{position:fixed; inset:0; z-index:-1; pointer-events:none; opacity:.85;
+    background-image:
+      radial-gradient(circle at 8% 18%, rgba(243,217,139,.5) 0 3px, transparent 4px),
+      radial-gradient(circle at 18% 64%, rgba(212,175,55,.35) 0 5px, transparent 6px),
+      radial-gradient(circle at 88% 22%, rgba(243,217,139,.45) 0 4px, transparent 5px),
+      radial-gradient(circle at 94% 58%, rgba(212,175,55,.3) 0 6px, transparent 7px),
+      radial-gradient(circle at 72% 84%, rgba(243,217,139,.32) 0 3px, transparent 4px),
+      radial-gradient(circle at 30% 90%, rgba(212,175,55,.28) 0 4px, transparent 5px),
+      radial-gradient(circle at 55% 8%, rgba(255,240,200,.5) 0 2px, transparent 3px),
+      radial-gradient(circle at 42% 34%, rgba(243,217,139,.3) 0 2px, transparent 3px),
+      radial-gradient(circle at 64% 46%, rgba(255,240,200,.35) 0 2px, transparent 3px),
+      radial-gradient(circle at 4% 44%, rgba(243,217,139,.4) 0 2px, transparent 3px);
+  }
+  .wrap{max-width:1020px; margin:0 auto; padding:0 18px}
+  button,select,input{font:inherit}
+  button{cursor:pointer}
+  :focus-visible{outline:2px solid var(--gold2); outline-offset:2px}
+
+  /* top bar */
+  .topbar{display:flex; align-items:center; justify-content:space-between; gap:12px; padding:16px 0 4px}
+  .brand{font-family:var(--serif); letter-spacing:.14em; text-transform:uppercase; font-size:13px; color:var(--gold2)}
+  .brand small{display:block; letter-spacing:.3em; font-size:10px; color:var(--muted); margin-top:3px}
+  .langbox{display:flex; align-items:center; gap:8px}
+  .langbox label{font-size:13px; color:var(--muted)}
+  select{
+    min-height:44px; padding:8px 34px 8px 12px; border-radius:999px; color:var(--cream);
+    background:rgba(18,16,12,.92); border:1px solid var(--line); appearance:none;
+    background-image:linear-gradient(45deg,transparent 50%,var(--gold2) 50%),linear-gradient(135deg,var(--gold2) 50%,transparent 50%);
+    background-position:calc(100% - 18px) 55%,calc(100% - 12px) 55%; background-size:6px 6px; background-repeat:no-repeat;
+  }
+
+  /* hero */
+  .hero{text-align:center; padding:26px 0 8px}
+  .hero .stars{color:var(--gold); letter-spacing:.7em; font-size:14px; margin:0 0 10px}
+  h1{
+    margin:0; font-family:var(--serif); font-weight:700; line-height:1.06;
+    font-size:clamp(38px,8.4vw,72px);
+    background:linear-gradient(180deg,#fff3cf 0%,var(--gold2) 38%,var(--gold) 62%,#8a6d1f 100%);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .hero p{max-width:620px; margin:16px auto 0; font-size:17px; line-height:1.55; color:var(--muted)}
+  .hero p strong{color:var(--cream)}
+  .steps{display:flex; justify-content:center; gap:8px; flex-wrap:wrap; margin:22px 0 4px; padding:0; list-style:none}
+  .steps li{
+    display:flex; align-items:center; gap:8px; padding:8px 14px; border:1px solid var(--line);
+    border-radius:999px; font-size:14px; color:var(--muted); background:rgba(18,16,12,.6);
+  }
+  .steps li b{
+    display:grid; place-items:center; width:22px; height:22px; border-radius:50%;
+    border:1px solid var(--gold); color:var(--gold2); font-size:12px;
+  }
+  .steps li.on{color:var(--cream); border-color:var(--gold)}
+  .steps li.on b{background:var(--gold); color:#171204}
+
+  /* panels */
+  .panel{
+    margin:22px auto 0; max-width:680px; padding:26px 22px; border-radius:22px;
+    background:linear-gradient(180deg,rgba(26,23,16,.96),rgba(14,12,8,.97));
+    border:1px solid var(--line);
+    box-shadow:0 24px 60px rgba(0,0,0,.55), inset 0 1px 0 rgba(243,217,139,.14);
+  }
+  .panel h2{font-family:var(--serif); font-size:clamp(24px,5.4vw,32px); margin:0 0 8px; color:var(--cream)}
+  .panel .sub{color:var(--muted); line-height:1.55; margin:0 0 20px}
+  [hidden]{display:none !important}
+
+  label.field{display:block; font-size:15px; font-weight:600; margin-bottom:9px}
+  input[type="text"]{
+    width:100%; min-height:58px; padding:14px 16px; border-radius:14px; font-size:19px;
+    color:var(--cream); background:#0a0906; border:1px solid var(--line);
+  }
+  input[type="text"]::placeholder{color:#8d7f5c}
+  .hint{font-size:13px; color:var(--muted); margin:9px 2px 0}
+  .error{color:#ffb4a2; font-size:14px; margin:9px 2px 0; min-height:0}
+
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:9px;
+    min-height:54px; padding:13px 22px; border-radius:999px; font-size:16px; font-weight:700;
+    border:1px solid var(--line); color:var(--cream); background:rgba(26,23,16,.9);
+    text-decoration:none; text-align:center; transition:transform .12s ease, border-color .12s ease, background .12s ease;
+  }
+  .btn:active{transform:scale(.98)}
+  .btn.primary{
+    color:#1c1403; border-color:#e8c766;
+    background:linear-gradient(180deg,#f7e3a1,#d4af37 58%,#b08c26);
+    box-shadow:0 10px 26px rgba(212,175,55,.28);
+  }
+  .btn:disabled{opacity:.42; cursor:not-allowed; box-shadow:none}
+  .btn.wide{width:100%}
+  .btnrow{display:flex; gap:12px; margin-top:22px}
+  .btnrow .btn{flex:1}
+
+  /* guide */
+  .guide{margin:26px auto 0; max-width:680px; padding:22px; border-radius:22px; border:1px dashed var(--line); background:rgba(14,12,8,.72)}
+  .guide h2{font-family:var(--serif); font-size:22px; margin:0 0 14px; color:var(--gold2)}
+  .guide ol{margin:0; padding-left:22px; color:var(--muted); line-height:1.65}
+  .guide li{margin:5px 0}
+  .guide strong{color:var(--cream)}
+
+  /* quiz */
+  .progress{height:10px; border-radius:999px; background:#241e12; overflow:hidden; margin:4px 0 10px}
+  .progress i{display:block; height:100%; width:0; border-radius:999px; background:linear-gradient(90deg,var(--gold3),var(--gold2)); transition:width .3s ease}
+  .qcount{font-size:13px; letter-spacing:.12em; text-transform:uppercase; color:var(--gold2); margin:0 0 12px}
+  .answers{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:18px}
+  .answer{
+    min-height:74px; padding:16px 14px; border-radius:16px; font-size:17px; font-weight:600; line-height:1.3;
+    color:var(--cream); background:#0d0b07; border:1px solid var(--line); text-align:center;
+  }
+  .answer .ico{display:block; font-size:22px; margin-bottom:7px; color:var(--gold2)}
+  .answer[aria-pressed="true"]{
+    border-color:var(--gold2); color:#fff7dd;
+    background:linear-gradient(180deg,rgba(212,175,55,.3),rgba(212,175,55,.12));
+    box-shadow:0 0 0 1px var(--gold2) inset, 0 10px 24px rgba(212,175,55,.16);
+  }
+
+  /* result card */
+  .result-grid{display:grid; gap:24px; margin-top:22px}
+  .card{
+    position:relative; margin:0 auto; width:min(100%,430px); min-height:min(660px,150vw);
+    border-radius:26px; overflow:hidden; text-align:center; padding:34px 26px 28px;
+    background:
+      radial-gradient(340px 240px at 50% -6%, rgba(243,217,139,.34), transparent 64%),
+      radial-gradient(420px 320px at 50% 112%, rgba(212,175,55,.24), transparent 62%),
+      linear-gradient(180deg,#17130b,#080706 58%,#120e07);
+    border:1px solid rgba(243,217,139,.75);
+    box-shadow:0 30px 70px rgba(0,0,0,.65), 0 0 44px rgba(212,175,55,.14);
+    display:flex; flex-direction:column; align-items:center;
+  }
+  .card::before{content:""; position:absolute; inset:11px; border:1px solid rgba(212,175,55,.55); border-radius:19px; pointer-events:none}
+  .card::after{content:"2027"; position:absolute; inset:auto 0 4%; font-family:var(--serif); font-weight:700;
+    font-size:118px; letter-spacing:.04em; color:rgba(212,175,55,.07); pointer-events:none}
+  .card > *{position:relative; z-index:1}
+  .card .kicker{font-size:11px; letter-spacing:.34em; text-transform:uppercase; color:var(--gold2); margin:2px 0 8px}
+  .card .forname{font-family:var(--serif); font-size:15px; color:var(--muted); margin:0}
+  .card .name{font-family:var(--serif); font-size:clamp(30px,8.6vw,42px); font-weight:700; color:#fff3cf; margin:3px 0 2px; overflow-wrap:anywhere}
+  .card .rule{display:flex; align-items:center; gap:10px; width:72%; margin:12px 0 4px; color:var(--gold)}
+  .card .rule::before,.card .rule::after{content:""; flex:1; height:1px; background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+  .card .word-label{font-size:11px; letter-spacing:.3em; text-transform:uppercase; color:var(--muted); margin:8px 0 0}
+  .card .word{
+    font-family:var(--serif); font-style:italic; font-weight:700; line-height:1.05; margin:2px 0 4px;
+    font-size:clamp(42px,12vw,58px);
+    background:linear-gradient(180deg,#fff6d8,var(--gold2) 45%,var(--gold) 75%,#96771f);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .card .glass{margin:4px 0 2px}
+  .card .facts{display:grid; grid-template-columns:1fr 1fr; gap:10px; width:100%; margin-top:10px}
+  .fact{border:1px solid rgba(212,175,55,.34); border-radius:14px; padding:10px 10px 9px; background:rgba(0,0,0,.34)}
+  .fact small{display:block; font-size:10px; letter-spacing:.22em; text-transform:uppercase; color:var(--gold2); margin-bottom:5px}
+  .fact span{font-size:14.5px; line-height:1.35; color:var(--cream)}
+  .fact .bignum{font-family:var(--serif); font-size:34px; font-weight:700; color:#fff3cf; line-height:1}
+  .card .phrase{font-family:var(--serif); font-style:italic; font-size:16.5px; line-height:1.5; color:#f1e3bd; margin:16px 4px 0}
+  .card .sign{margin-top:auto; padding-top:16px; font-size:11px; letter-spacing:.26em; text-transform:uppercase; color:var(--muted)}
+  .card .sign b{color:var(--gold2)}
+
+  .actions{display:grid; gap:12px; max-width:520px; margin:0 auto; width:100%}
+  .actions .row{display:flex; gap:12px}
+  .actions .row .btn{flex:1}
+  .note{max-width:620px; margin:18px auto 0; text-align:center; color:var(--muted); font-size:14px; line-height:1.55}
+
+  /* social */
+  .social{max-width:680px; margin:30px auto 0; text-align:center}
+  .social h2{font-family:var(--serif); font-size:22px; color:var(--gold2); margin:0 0 6px}
+  .social p{color:var(--muted); margin:0 0 16px; line-height:1.5}
+  .social .grid{display:flex; flex-wrap:wrap; justify-content:center; gap:10px}
+  .social a{
+    display:inline-flex; align-items:center; min-height:48px; padding:11px 18px; border-radius:999px;
+    border:1px solid var(--line); color:var(--cream); text-decoration:none; font-weight:600; background:rgba(18,16,12,.82);
+  }
+  .social a:active{transform:scale(.98)}
+  footer{max-width:680px; margin:30px auto 0; text-align:center; color:#8d7f5c; font-size:13px; line-height:1.6}
+
+  /* bottom bar */
+  .bottombar{
+    position:fixed; left:0; right:0; bottom:0; z-index:40;
+    padding:10px 14px calc(10px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+    background:rgba(8,7,5,.92); backdrop-filter:blur(10px); border-top:1px solid var(--line);
+  }
+  .bottombar .inner{max-width:680px; margin:0 auto; display:flex; gap:10px}
+  .bottombar button{
+    flex:1; min-height:50px; border-radius:999px; border:1px solid var(--line);
+    background:#16130d; color:var(--cream); font-weight:700; font-size:15px;
+  }
+
+  /* guide overlay */
+  .overlay{position:fixed; inset:0; z-index:60; background:rgba(0,0,0,.72); display:grid; place-items:end center; padding:14px}
+  .sheet{
+    width:min(100%,560px); max-height:86vh; overflow:auto; border-radius:22px; padding:24px 22px;
+    background:linear-gradient(180deg,#1d1910,#100d08); border:1px solid var(--line);
+  }
+  .sheet h2{font-family:var(--serif); color:var(--gold2); margin:0 0 12px; font-size:24px}
+  .sheet ol{color:var(--muted); line-height:1.65; padding-left:22px; margin:0 0 18px}
+  .sheet strong{color:var(--cream)}
+  .sheet .sheet-sub{color:var(--muted); line-height:1.55; margin:0 0 16px}
+  .share-img{
+    display:block; width:min(100%,215px); margin:0 auto 16px; border-radius:16px;
+    border:1px solid var(--line);
+  }
+  .sheet .actions{max-width:none}
+
+  .toast{
+    position:fixed; left:50%; bottom:calc(96px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+    transform:translate(-50%,16px); z-index:70; max-width:min(92vw,480px);
+    padding:13px 18px; border-radius:999px; background:#f3d98b; color:#1c1403; font-weight:700; font-size:15px;
+    opacity:0; pointer-events:none; transition:opacity .22s ease, transform .22s ease; text-align:center;
+    box-shadow:0 14px 34px rgba(0,0,0,.45);
+  }
+  .toast.show{opacity:1; transform:translate(-50%,0)}
+
+  /* compact hero once the flow starts, so quiz buttons stay on screen */
+  body[data-screen="quiz"] .hero, body[data-screen="result"] .hero{padding:10px 0 2px}
+  body[data-screen="quiz"] .hero p, body[data-screen="result"] .hero p{display:none}
+  body[data-screen="quiz"] h1, body[data-screen="result"] h1{font-size:clamp(30px,7vw,44px)}
+  body[data-screen="quiz"] h1 br, body[data-screen="result"] h1 br{display:none}
+  body[data-screen="quiz"] .steps, body[data-screen="result"] .steps{margin-top:14px}
+
+  @media (min-width:860px){
+    .result-grid{grid-template-columns:430px 1fr; align-items:start; max-width:940px; margin-left:auto; margin-right:auto}
+    .actions{margin-top:8px}
+  }
+  @media (max-width:420px){
+    .answers{gap:10px}
+    .answer{font-size:16px; min-height:70px; padding:14px 10px}
+    .btnrow{flex-direction:column-reverse}
+    .actions .row{flex-direction:column}
+    .panel{padding:22px 16px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none !important; scroll-behavior:auto !important}
+  }
+</style>
+</head>
+<body>
+<div class="backdrop" aria-hidden="true"></div>
+<div class="bokeh" aria-hidden="true"></div>
+
+<div class="wrap">
+  <header class="topbar">
+    <div class="brand">Digital Creator Lab<small>con Stella</small></div>
+    <div class="langbox">
+      <label for="lang" id="langLabel">Lingua</label>
+      <select id="lang" aria-label="Lingua / Language">
+        <option value="it" selected>Italiano</option>
+        <option value="en">English</option>
+      </select>
+    </div>
+  </header>
+
+  <section class="hero">
+    <p class="stars" aria-hidden="true">✦ ✦ ✦</p>
+    <h1 id="title">Il tuo 2027 <br>con Stella</h1>
+    <p id="heroText">Scrivi il tuo nome, rispondi a <strong>5 domande veloci</strong> e ricevi la tua <strong>carta elegante nero e oro</strong> da scaricare e condividere nelle storie.</p>
+    <ol class="steps" id="steps">
+      <li data-step="1" class="on"><b>1</b><span id="step1">Il tuo nome</span></li>
+      <li data-step="2"><b>2</b><span id="step2">5 domande</span></li>
+      <li data-step="3"><b>3</b><span id="step3">La tua carta</span></li>
+    </ol>
+  </section>
+
+  <!-- HOME -->
+  <main>
+    <section class="panel" id="screen-home" aria-labelledby="homeTitle">
+      <h2 id="homeTitle">Come ti chiami?</h2>
+      <p class="sub" id="homeSub">Il nome apparirà sulla tua carta del 2027. Puoi scrivere anche un soprannome.</p>
+      <label class="field" for="name" id="nameLabel">Il tuo nome</label>
+      <input type="text" id="name" maxlength="24" autocomplete="given-name" placeholder="Es. Maria">
+      <p class="error" id="nameError" role="alert"></p>
+      <p class="hint" id="nameHint">Stesso nome e stesse risposte: stessa carta, ogni volta.</p>
+      <div class="btnrow">
+        <button class="btn primary wide" id="startBtn" type="button">Inizia le 5 domande ✦</button>
+      </div>
+    </section>
+
+    <section class="guide" id="guideBox" aria-labelledby="guideTitle">
+      <h2 id="guideTitle">Guida rapida</h2>
+      <ol id="guideList"></ol>
+    </section>
+
+    <!-- QUIZ -->
+    <section class="panel" id="screen-quiz" hidden aria-labelledby="qTitle">
+      <p class="qcount" id="qCount">Domanda 1 di 5</p>
+      <div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
+      <h2 id="qTitle"></h2>
+      <div class="answers" id="answers"></div>
+      <div class="btnrow">
+        <button class="btn" id="backBtn" type="button">← Indietro</button>
+        <button class="btn primary" id="nextBtn" type="button" disabled>Avanti →</button>
+      </div>
+    </section>
+
+    <!-- RESULT -->
+    <section id="screen-result" hidden aria-labelledby="resultTitle">
+      <div class="panel" style="max-width:940px">
+        <h2 id="resultTitle" style="text-align:center">Ecco la tua carta, <span id="resultName"></span> ✨</h2>
+        <p class="sub" style="text-align:center" id="resultSub">Scaricala in verticale, pronta per le storie, e condividila con chi vuoi.</p>
+        <div class="result-grid">
+          <article class="card" id="card" aria-label="Carta del 2027">
+            <p class="kicker" id="cardKicker">Il tuo 2027 con Stella</p>
+            <p class="forname" id="cardFor">La carta di</p>
+            <p class="name" id="cardName"></p>
+            <div class="rule" aria-hidden="true">✦</div>
+            <p class="word-label" id="cardWordLabel">La tua parola del 2027</p>
+            <p class="word" id="cardWord"></p>
+            <svg class="glass" width="54" height="66" viewBox="0 0 54 66" fill="none" aria-hidden="true">
+              <path d="M6 4h42c0 14-8.5 23-21 23S6 18 6 4Z" stroke="#d4af37" stroke-width="2"/>
+              <path d="M9 9h36c-.8 8.6-7.4 14-18 14S9.8 17.6 9 9Z" fill="rgba(212,175,55,.38)"/>
+              <path d="M27 27v26M15 60h24M27 53v7" stroke="#d4af37" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="20" cy="14" r="1.8" fill="#f3d98b"/><circle cx="31" cy="11" r="1.4" fill="#f3d98b"/>
+              <circle cx="36" cy="17" r="1.6" fill="#f3d98b"/><circle cx="25" cy="19" r="1.2" fill="#f3d98b"/>
+              <path d="M44 2l1.6 4L50 7.6l-4.4 1.6L44 13l-1.6-3.8L38 7.6 42.4 6Z" fill="#f3d98b"/>
+            </svg>
+            <div class="facts">
+              <div class="fact"><small id="fNumLabel">Numero fortunato</small><span class="bignum" id="cardNum"></span></div>
+              <div class="fact"><small id="fCocktailLabel">Cocktail del brindisi</small><span id="cardCocktail"></span></div>
+              <div class="fact"><small id="fStrengthLabel">Il tuo punto di forza</small><span id="cardStrength"></span></div>
+              <div class="fact"><small id="fGoalLabel">Obiettivo dell’anno</small><span id="cardGoal"></span></div>
+            </div>
+            <p class="phrase" id="cardPhrase"></p>
+            <p class="sign">✦ <b>Digital Creator Lab</b> ✦</p>
+          </article>
+
+          <div class="actions">
+            <button class="btn primary wide" id="downloadBtn" type="button">⬇ Scarica carta PNG per le storie</button>
+            <div class="row">
+              <button class="btn" id="shareBtn" type="button">Condividi</button>
+              <button class="btn" id="copyBtn" type="button">Copia caption</button>
+            </div>
+            <button class="btn wide" id="redoBtn" type="button">↺ Rifai con altre risposte</button>
+            <p class="note" id="gameNote">È un gioco augurale per iniziare l’anno con un sorriso: non è una previsione e non promette fortuna. La parte bella la fai tu. 🥂</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="social" aria-labelledby="socialTitle">
+      <h2 id="socialTitle">Segui Digital Creator Lab</h2>
+      <p id="socialText">App gratuite, cocktail scenografici e regali per i follower.</p>
+      <div class="grid">
+        <a href="https://facebook.com/DigitalCreatorLabIT" target="_blank" rel="noopener">Facebook</a>
+        <a href="https://facebook.com/groups/1131305736612067/" target="_blank" rel="noopener" id="groupLink">Gruppo Facebook</a>
+        <a href="https://www.tiktok.com/@digital_creatorlab" target="_blank" rel="noopener">TikTok</a>
+        <a href="https://www.instagram.com/digitalcreatorlabita" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.youtube.com/@digitalcreatorlabIT" target="_blank" rel="noopener">YouTube</a>
+      </div>
+    </section>
+
+    <footer id="footerText">Il tuo 2027 con Stella · Un regalo Digital Creator Lab per i follower.<br>Pubblica la tua carta e chiedi agli amici: «E la tua parola del 2027 qual è?»</footer>
+  </main>
+</div>
+
+<nav class="bottombar" aria-label="Navigazione">
+  <div class="inner">
+    <button type="button" id="homeBtn">⌂ Home</button>
+    <button type="button" id="guideBtn">Guida</button>
+    <button type="button" id="resetBtn">Reset</button>
+  </div>
+</nav>
+
+<div class="overlay" id="guideOverlay" hidden role="dialog" aria-modal="true" aria-labelledby="guideSheetTitle">
+  <div class="sheet">
+    <h2 id="guideSheetTitle">Guida rapida</h2>
+    <ol id="guideSheetList"></ol>
+    <button class="btn primary wide" id="guideClose" type="button">Ho capito</button>
+  </div>
+</div>
+
+<div class="overlay" id="shareOverlay" hidden role="dialog" aria-modal="true" aria-labelledby="shareSheetTitle">
+  <div class="sheet">
+    <h2 id="shareSheetTitle">Condividi la tua carta</h2>
+    <p class="sheet-sub" id="shareSheetText"></p>
+    <img class="share-img" id="shareImg" alt="">
+    <div class="actions">
+      <button class="btn primary wide" id="shareDownloadBtn" type="button"></button>
+      <div class="row">
+        <button class="btn" id="shareCopyBtn" type="button"></button>
+        <a class="btn" id="shareWhatsApp" href="#" target="_blank" rel="noopener"></a>
+      </div>
+      <button class="btn wide" id="shareClose" type="button"></button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  var T = {
+    it: {
+      lang:"Lingua", title:'Il tuo 2027 <br>con Stella',
+      hero:'Scrivi il tuo nome, rispondi a <strong>5 domande veloci</strong> e ricevi la tua <strong>carta elegante nero e oro</strong> da scaricare e condividere nelle storie.',
+      step1:"Il tuo nome", step2:"5 domande", step3:"La tua carta",
+      homeTitle:"Come ti chiami?",
+      homeSub:"Il nome apparirà sulla tua carta del 2027. Puoi scrivere anche un soprannome.",
+      nameLabel:"Il tuo nome", namePh:"Es. Maria",
+      nameHint:"Stesso nome e stesse risposte: stessa carta, ogni volta.",
+      nameError:"Scrivi il tuo nome per iniziare.",
+      start:"Inizia le 5 domande ✦",
+      guideTitle:"Guida rapida",
+      guide:[
+        "<strong>Scrivi il nome</strong> che vuoi vedere sulla carta.",
+        "<strong>Rispondi a 5 domande</strong> toccando una risposta, poi premi <strong>Avanti</strong>. Puoi tornare <strong>Indietro</strong> quando vuoi.",
+        "<strong>Scarica la carta PNG</strong>: è verticale, pronta per le storie di Facebook, Instagram e TikTok.",
+        "<strong>Condividi</strong> la carta oppure <strong>copia la caption</strong> con gli hashtag e incollala nel tuo post.",
+        "Con <strong>Rifai</strong> cambi le risposte; con <strong>Reset</strong> ricominci da zero."
+      ],
+      qOf:function(a,b){return "Domanda "+a+" di "+b;},
+      back:"← Indietro", next:"Avanti →", seeCard:"Vedi la mia carta ✦",
+      resultTitle:function(n){return "Ecco la tua carta, "+n+" ✨";},
+      resultSub:"Scaricala in verticale, pronta per le storie, e condividila con chi vuoi.",
+      cardKicker:"Il tuo 2027 con Stella", cardFor:"La carta di",
+      wordLabel:"La tua parola del 2027", numLabel:"Numero fortunato",
+      cocktailLabel:"Cocktail del brindisi", strengthLabel:"Il tuo punto di forza",
+      goalLabel:"Obiettivo dell’anno",
+      download:"⬇ Scarica carta PNG per le storie", share:"Condividi",
+      copy:"Copia caption", redo:"↺ Rifai con altre risposte",
+      gameNote:"È un gioco augurale per iniziare l’anno con un sorriso: non è una previsione e non promette fortuna. La parte bella la fai tu. 🥂",
+      socialTitle:"Segui Digital Creator Lab",
+      socialText:"App gratuite, cocktail scenografici e regali per i follower.",
+      group:"Gruppo Facebook",
+      footer:"Il tuo 2027 con Stella · Un regalo Digital Creator Lab per i follower.<br>Pubblica la tua carta e chiedi agli amici: «E la tua parola del 2027 qual è?»",
+      home:"⌂ Home", guideBtn:"Guida", reset:"Reset", understood:"Ho capito",
+      toastDownload:"Carta scaricata ✨ Pronta per le storie!",
+      toastCopy:"Caption copiata! Incollala nel tuo post.",
+      toastShareFallback:"Caption copiata: condividi la carta scaricata con la caption incollata.",
+      toastReset:"Tutto azzerato: si ricomincia.",
+      caption:function(name,word,num){
+        return "✨ La mia parola del 2027 è "+word.toUpperCase()+"!\n"+
+          "Sono "+name+", il mio numero fortunato è il "+num+" e brindo al nuovo anno con Stella 🥂\n"+
+          "E la tua parola del 2027 qual è? Fai la tua carta e tagga un amico!\n"+
+          "#IlTuo2027ConStella #DigitalCreatorLab #2027 #BuonAnno";
+      },
+      shareTitle:"Il tuo 2027 con Stella",
+      shareSheetTitle:"Condividi la tua carta ✨",
+      shareSheetText:"Tieni premuto sulla carta per salvarla nelle foto, oppure scaricala con il pulsante. Poi pubblicala nelle storie o in un post e incolla la caption.",
+      shareWhatsApp:"WhatsApp",
+      close:"Chiudi"
+    },
+    en: {
+      lang:"Language", title:'Your 2027 <br>with Stella',
+      hero:'Write your name, answer <strong>5 quick questions</strong> and get your <strong>elegant black-and-gold card</strong> to download and share in your stories.',
+      step1:"Your name", step2:"5 questions", step3:"Your card",
+      homeTitle:"What is your name?",
+      homeSub:"Your name will appear on your 2027 card. A nickname is fine too.",
+      nameLabel:"Your name", namePh:"E.g. Mary",
+      nameHint:"Same name and same answers: same card, every time.",
+      nameError:"Write your name to start.",
+      start:"Start the 5 questions ✦",
+      guideTitle:"Quick guide",
+      guide:[
+        "<strong>Write the name</strong> you want on your card.",
+        "<strong>Answer 5 questions</strong> by tapping an answer, then press <strong>Next</strong>. You can go <strong>Back</strong> anytime.",
+        "<strong>Download the PNG card</strong>: it is vertical, ready for Facebook, Instagram and TikTok stories.",
+        "<strong>Share</strong> the card or <strong>copy the caption</strong> with hashtags and paste it into your post.",
+        "Use <strong>Redo</strong> to change your answers; use <strong>Reset</strong> to start over."
+      ],
+      qOf:function(a,b){return "Question "+a+" of "+b;},
+      back:"← Back", next:"Next →", seeCard:"See my card ✦",
+      resultTitle:function(n){return "Here is your card, "+n+" ✨";},
+      resultSub:"Download it vertical, ready for your stories, and share it with anyone you like.",
+      cardKicker:"Your 2027 with Stella", cardFor:"The card of",
+      wordLabel:"Your word for 2027", numLabel:"Lucky number",
+      cocktailLabel:"Toast cocktail", strengthLabel:"Your strength",
+      goalLabel:"Goal of the year",
+      download:"⬇ Download PNG card for stories", share:"Share",
+      copy:"Copy caption", redo:"↺ Redo with other answers",
+      gameNote:"This is a good-luck game to start the year with a smile: it is not a prediction and promises no fortune. The best part is up to you. 🥂",
+      socialTitle:"Follow Digital Creator Lab",
+      socialText:"Free apps, show-stopping cocktails and gifts for followers.",
+      group:"Facebook Group",
+      footer:"Your 2027 with Stella · A Digital Creator Lab gift for followers.<br>Post your card and ask your friends: “What is your word for 2027?”",
+      home:"⌂ Home", guideBtn:"Guide", reset:"Reset", understood:"Got it",
+      toastDownload:"Card downloaded ✨ Ready for your stories!",
+      toastCopy:"Caption copied! Paste it into your post.",
+      toastShareFallback:"Caption copied: share the downloaded card with the pasted caption.",
+      toastReset:"All cleared: starting over.",
+      caption:function(name,word,num){
+        return "✨ My word for 2027 is "+word.toUpperCase()+"!\n"+
+          "I am "+name+", my lucky number is "+num+" and I am toasting the new year with Stella 🥂\n"+
+          "What is your word for 2027? Make your card and tag a friend!\n"+
+          "#IlTuo2027ConStella #DigitalCreatorLab #2027 #HappyNewYear";
+      },
+      shareTitle:"Your 2027 with Stella",
+      shareSheetTitle:"Share your card ✨",
+      shareSheetText:"Press and hold the card to save it to your photos, or download it with the button. Then post it in your stories and paste the caption.",
+      shareWhatsApp:"WhatsApp",
+      close:"Close"
+    }
+  };
+
+  var QUESTIONS = [
+    { icons:["🕊","🌙","🦁","☀"],
+      it:{q:"Come vuoi sentirti nel 2027?", a:["Con più libertà","Con più calma","Con più coraggio","Con più gioia"]},
+      en:{q:"How do you want to feel in 2027?", a:["More free","More calm","Braver","More joyful"]} },
+    { icons:["🌫","⏳","🍂","🛋"],
+      it:{q:"Cosa vuoi lasciare nel 2026?", a:["Le paure","La fretta","I rimpianti","La stanchezza"]},
+      en:{q:"What do you want to leave in 2026?", a:["Your fears","The rush","Regrets","Tiredness"]} },
+    { icons:["🌅","🌇","✨","🥂"],
+      it:{q:"Il tuo momento preferito?", a:["L’alba","L’aperitivo al tramonto","La notte stellata","Un brindisi con gli amici"]},
+      en:{q:"Your favourite moment?", a:["Sunrise","Sunset aperitivo","A starry night","A toast with friends"]} },
+    { icons:["🎵","✈","🤝","💡"],
+      it:{q:"Cosa ti dà più energia?", a:["La musica","I viaggi","Le persone vere","I nuovi progetti"]},
+      en:{q:"What gives you the most energy?", a:["Music","Travelling","Real people","New projects"]} },
+    { icons:["🍾","🍋","🌶","🍓"],
+      it:{q:"Il tuo brindisi ideale?", a:["Bollicine eleganti","Agrumi freschi","Spezie calde","Frutti rossi"]},
+      en:{q:"Your ideal toast?", a:["Elegant bubbles","Fresh citrus","Warm spices","Red berries"]} }
+  ];
+
+  var POOLS = {
+    word: {
+      it:["Rinascita","Coraggio","Luce","Radici","Slancio","Armonia","Audacia","Serenità","Scoperta","Fiducia","Splendore","Svolta","Respiro","Orizzonte","Gratitudine","Brillantezza"],
+      en:["Rebirth","Courage","Light","Roots","Momentum","Harmony","Boldness","Serenity","Discovery","Trust","Radiance","Turning Point","Breath","Horizon","Gratitude","Sparkle"]
+    },
+    strength: {
+      it:[
+        "Sai ricominciare senza fare rumore",
+        "Porti calma anche nelle serate storte",
+        "Quando decidi, vai fino in fondo",
+        "Fai sentire le persone a casa",
+        "Vedi la strada dove gli altri vedono muri",
+        "La tua ironia salva le giornate pesanti",
+        "Sai aspettare il momento giusto",
+        "Trasformi poco in qualcosa di bello",
+        "Non molli proprio sul più bello",
+        "Ascolti davvero, e si sente",
+        "Hai il coraggio di dire di no",
+        "Rendi speciale anche un martedì qualunque"
+      ],
+      en:[
+        "You restart quietly, without noise",
+        "You bring calm even on crooked evenings",
+        "When you decide, you go all the way",
+        "You make people feel at home",
+        "You see a road where others see walls",
+        "Your humour saves heavy days",
+        "You know how to wait for the right moment",
+        "You turn very little into something beautiful",
+        "You never quit right at the best part",
+        "You truly listen, and people feel it",
+        "You have the courage to say no",
+        "You make even an ordinary Tuesday special"
+      ]
+    },
+    goal: {
+      it:[
+        "Costruire una cosa tua, un passo alla volta",
+        "Dire più sì a ciò che ti fa stare bene",
+        "Un viaggio rimandato da troppo tempo",
+        "Chiudere un cerchio e aprirne uno nuovo",
+        "Guadagnare tempo per le persone che ami",
+        "Imparare qualcosa che ti fa brillare gli occhi",
+        "Mettere da parte, con costanza e senza stress",
+        "Farti conoscere per quello che sai fare",
+        "Una casa, un angolo, un posto tutto tuo",
+        "Salute prima di tutto: corpo e testa",
+        "Finire quel progetto lasciato a metà",
+        "Brindare a un traguardo che oggi sembra lontano"
+      ],
+      en:[
+        "Build something of your own, one step at a time",
+        "Say yes more often to what makes you feel good",
+        "Take that trip you postponed for too long",
+        "Close one circle and open a new one",
+        "Make time for the people you love",
+        "Learn something that makes your eyes shine",
+        "Save steadily, without stress",
+        "Get known for what you do best",
+        "A home, a corner, a place of your own",
+        "Health first: body and mind",
+        "Finish that half-done project",
+        "Toast a goal that feels far away today"
+      ]
+    },
+    cocktail: {
+      it:[
+        "Stella d’Oro — bollicine e pesca bianca",
+        "Mezzanotte a Roma — agrumi e fiori d’arancio",
+        "Velluto Rosso — frutti rossi e vaniglia",
+        "Alba Dorata — ananas, lime e menta",
+        "Notte di Cannella — cannella e arancia",
+        "Brindisi del Capitano — rum chiaro e zenzero",
+        "Luna Piena — pera, sambuco e bollicine",
+        "Sole di Sicilia — arancia rossa e rosmarino",
+        "Eclissi Viola — mora e violetta",
+        "Giardino Segreto — cetriolo, basilico e lime",
+        "Fiamma Lenta — mango e peperoncino dolce",
+        "Perla Nera — caffè, cacao e panna leggera"
+      ],
+      en:[
+        "Golden Star — bubbles and white peach",
+        "Midnight in Rome — citrus and orange blossom",
+        "Red Velvet — red berries and vanilla",
+        "Golden Dawn — pineapple, lime and mint",
+        "Spiced Night — cinnamon and orange",
+        "Captain’s Toast — light rum and ginger",
+        "Full Moon — pear, elderflower and bubbles",
+        "Sicilian Sun — blood orange and rosemary",
+        "Violet Eclipse — blackberry and violet",
+        "Secret Garden — cucumber, basil and lime",
+        "Slow Flame — mango and sweet chilli",
+        "Black Pearl — coffee, cocoa and light cream"
+      ]
+    },
+    phrase: {
+      it:[
+        "Non serve correre dietro alla luce: accendi la tua, una sera alla volta.",
+        "Il 2027 non ti deve niente, ma tu puoi chiedergli tutto, con le mani al lavoro.",
+        "Chi ha brindato nelle sere difficili sa riconoscere quelle belle.",
+        "La fortuna aiuta chi si presenta all’appuntamento con se stesso.",
+        "Non aspettare il momento perfetto: versalo tu, ghiaccio e coraggio.",
+        "Le radici non ti trattengono: ti tengono in piedi quando soffia il vento.",
+        "Quest’anno fai meno rumore e più strada.",
+        "Ogni grande anno comincia da una piccola decisione presa sul serio.",
+        "Sii la persona che avresti voluto incontrare l’anno scorso.",
+        "Il bicchiere è mezzo pieno se lo riempi di progetti veri.",
+        "Chi semina con calma raccoglie senza affanno.",
+        "La tua stella non si spegne: a volte si riposa dietro le nuvole."
+      ],
+      en:[
+        "No need to chase the light: switch on your own, one evening at a time.",
+        "2027 owes you nothing, but you can ask it for everything, hands at work.",
+        "Whoever toasted through hard evenings knows how to spot the good ones.",
+        "Luck helps those who show up to the appointment with themselves.",
+        "Do not wait for the perfect moment: pour it yourself, ice and courage.",
+        "Roots do not hold you back: they keep you standing when the wind blows.",
+        "This year, make less noise and more road.",
+        "Every great year begins with one small decision taken seriously.",
+        "Be the person you wished you had met last year.",
+        "The glass is half full when you fill it with real plans.",
+        "Whoever sows calmly harvests without hurry.",
+        "Your star never goes out: sometimes it rests behind the clouds."
+      ]
+    }
+  };
+
+  var state = { lang:"it", name:"", answers:[null,null,null,null,null], q:0, screen:"home", result:null, shareFile:null, shareUrl:null };
+
+  function $(id){ return document.getElementById(id); }
+  function t(){ return T[state.lang]; }
+
+  var toastTimer = null;
+  function toast(msg){
+    var el = $("toast"); el.textContent = msg; el.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ el.classList.remove("show"); }, 3200);
+  }
+
+  function hash(str){
+    var h = 2166136261;
+    for (var i=0;i<str.length;i++){ h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+    return h >>> 0;
+  }
+  function pick(seed, salt, len){ return hash(seed+"|"+salt) % len; }
+
+  function computeResult(){
+    var seed = state.name.trim().toLowerCase().replace(/\s+/g," ") + "#" + state.answers.join("-");
+    return {
+      word: pick(seed,"word",POOLS.word.it.length),
+      num: 1 + pick(seed,"num",99),
+      strength: pick(seed,"strength",POOLS.strength.it.length),
+      goal: pick(seed,"goal",POOLS.goal.it.length),
+      cocktail: pick(seed,"cocktail",POOLS.cocktail.it.length),
+      phrase: pick(seed,"phrase",POOLS.phrase.it.length)
+    };
+  }
+
+  function show(screen){
+    state.screen = screen;
+    document.body.setAttribute("data-screen", screen);
+    $("screen-home").hidden = screen!=="home";
+    $("guideBox").hidden = screen!=="home";
+    $("screen-quiz").hidden = screen!=="quiz";
+    $("screen-result").hidden = screen!=="result";
+    var step = screen==="home"?1:(screen==="quiz"?2:3);
+    var items = $("steps").children;
+    for (var i=0;i<items.length;i++){
+      items[i].classList.toggle("on", Number(items[i].getAttribute("data-step"))===step);
+    }
+    window.scrollTo({top:0, behavior:"smooth"});
+  }
+
+  function renderGuide(){
+    var html = t().guide.map(function(g){ return "<li>"+g+"</li>"; }).join("");
+    $("guideList").innerHTML = html;
+    $("guideSheetList").innerHTML = html;
+    $("guideTitle").textContent = t().guideTitle;
+    $("guideSheetTitle").textContent = t().guideTitle;
+  }
+
+  function renderQuiz(){
+    var q = QUESTIONS[state.q][state.lang];
+    $("qCount").textContent = t().qOf(state.q+1, QUESTIONS.length);
+    $("progressBar").style.width = ((state.q+1)/QUESTIONS.length*100) + "%";
+    $("qTitle").textContent = q.q;
+    var box = $("answers"); box.innerHTML = "";
+    q.a.forEach(function(label, idx){
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "answer";
+      b.setAttribute("aria-pressed", state.answers[state.q]===idx ? "true":"false");
+      b.innerHTML = '<span class="ico" aria-hidden="true">'+QUESTIONS[state.q].icons[idx]+'</span>';
+      b.appendChild(document.createTextNode(label));
+      b.addEventListener("click", function(){
+        state.answers[state.q] = idx;
+        renderQuiz();
+      });
+      box.appendChild(b);
+    });
+    $("backBtn").textContent = t().back;
+    $("nextBtn").textContent = state.q===QUESTIONS.length-1 ? t().seeCard : t().next;
+    $("nextBtn").disabled = state.answers[state.q]===null;
+  }
+
+  function renderResult(){
+    var r = state.result, L = state.lang;
+    $("resultTitle").textContent = t().resultTitle(state.name);
+    $("resultSub").textContent = t().resultSub;
+    $("cardKicker").textContent = t().cardKicker;
+    $("cardFor").textContent = t().cardFor;
+    $("cardName").textContent = state.name;
+    $("cardWordLabel").textContent = t().wordLabel;
+    $("cardWord").textContent = POOLS.word[L][r.word];
+    $("fNumLabel").textContent = t().numLabel;
+    $("cardNum").textContent = r.num;
+    $("fCocktailLabel").textContent = t().cocktailLabel;
+    $("cardCocktail").textContent = POOLS.cocktail[L][r.cocktail];
+    $("fStrengthLabel").textContent = t().strengthLabel;
+    $("cardStrength").textContent = POOLS.strength[L][r.strength];
+    $("fGoalLabel").textContent = t().goalLabel;
+    $("cardGoal").textContent = POOLS.goal[L][r.goal];
+    $("cardPhrase").textContent = "“"+POOLS.phrase[L][r.phrase]+"”";
+    $("downloadBtn").textContent = t().download;
+    $("shareBtn").textContent = t().share;
+    $("copyBtn").textContent = t().copy;
+    $("redoBtn").textContent = t().redo;
+    $("gameNote").textContent = t().gameNote;
+    prepareShareFile();
+  }
+
+  function applyLang(){
+    var x = t();
+    document.documentElement.lang = state.lang;
+    $("langLabel").textContent = x.lang;
+    $("title").innerHTML = x.title;
+    $("heroText").innerHTML = x.hero;
+    $("step1").textContent = x.step1; $("step2").textContent = x.step2; $("step3").textContent = x.step3;
+    $("homeTitle").textContent = x.homeTitle;
+    $("homeSub").textContent = x.homeSub;
+    $("nameLabel").textContent = x.nameLabel;
+    $("name").placeholder = x.namePh;
+    $("nameHint").textContent = x.nameHint;
+    $("startBtn").textContent = x.start;
+    $("socialTitle").textContent = x.socialTitle;
+    $("socialText").textContent = x.socialText;
+    $("groupLink").textContent = x.group;
+    $("footerText").innerHTML = x.footer;
+    $("homeBtn").textContent = x.home;
+    $("guideBtn").textContent = x.guideBtn;
+    $("resetBtn").textContent = x.reset;
+    $("guideClose").textContent = x.understood;
+    renderGuide();
+    if (state.screen==="quiz") renderQuiz();
+    if (state.screen==="result" && state.result) renderResult();
+  }
+
+  /* ---------- PNG card (1080 x 1920, story format) ---------- */
+  function wrap(ctx, text, maxW){
+    var words = text.split(/\s+/), lines = [], line = "";
+    words.forEach(function(w){
+      var test = line ? line+" "+w : w;
+      if (ctx.measureText(test).width > maxW && line){ lines.push(line); line = w; }
+      else line = test;
+    });
+    if (line) lines.push(line);
+    return lines;
+  }
+  function drawWrapped(ctx, text, cx, y, maxW, lh){
+    var lines = wrap(ctx, text, maxW);
+    lines.forEach(function(l,i){ ctx.fillText(l, cx, y + i*lh); });
+    return y + lines.length*lh;
+  }
+  function star(ctx, x, y, s, color){
+    ctx.save(); ctx.fillStyle = color; ctx.beginPath();
+    ctx.moveTo(x, y-s); ctx.quadraticCurveTo(x, y, x+s, y);
+    ctx.quadraticCurveTo(x, y, x, y+s); ctx.quadraticCurveTo(x, y, x-s, y);
+    ctx.quadraticCurveTo(x, y, x, y-s); ctx.fill(); ctx.restore();
+  }
+
+  function makeCanvas(){
+    var W=1080, H=1920, c=document.createElement("canvas");
+    c.width=W; c.height=H;
+    var ctx=c.getContext("2d"), L=state.lang, r=state.result, x=t();
+    var cx=W/2;
+
+    var bg=ctx.createLinearGradient(0,0,0,H);
+    bg.addColorStop(0,"#1a150c"); bg.addColorStop(.55,"#080706"); bg.addColorStop(1,"#14100a");
+    ctx.fillStyle=bg; ctx.fillRect(0,0,W,H);
+
+    var glow=ctx.createRadialGradient(cx,60,40,cx,60,760);
+    glow.addColorStop(0,"rgba(243,217,139,.42)"); glow.addColorStop(1,"rgba(243,217,139,0)");
+    ctx.fillStyle=glow; ctx.fillRect(0,0,W,900);
+    var glow2=ctx.createRadialGradient(cx,H,40,cx,H,820);
+    glow2.addColorStop(0,"rgba(212,175,55,.3)"); glow2.addColorStop(1,"rgba(212,175,55,0)");
+    ctx.fillStyle=glow2; ctx.fillRect(0,H-900,W,900);
+
+    /* deterministic bokeh + stars from the same seed */
+    var seed = state.name.toLowerCase()+"#"+state.answers.join("-");
+    for (var i=0;i<46;i++){
+      var hx=hash(seed+"x"+i), hy=hash(seed+"y"+i), hr=hash(seed+"r"+i);
+      var px=40+(hx%1000), py=40+(hy%1840), rad=2+(hr%7);
+      ctx.beginPath(); ctx.arc(px,py,rad,0,Math.PI*2);
+      ctx.fillStyle="rgba(243,217,139,"+(0.14+(hr%40)/100)+")"; ctx.fill();
+    }
+    for (var s=0;s<14;s++){
+      star(ctx, 70+(hash(seed+"sx"+s)%940), 70+(hash(seed+"sy"+s)%1780), 7+(hash(seed+"ss"+s)%9), "rgba(243,217,139,.75)");
+    }
+
+    /* double gold frame */
+    ctx.strokeStyle="rgba(243,217,139,.9)"; ctx.lineWidth=3;
+    ctx.strokeRect(34,34,W-68,H-68);
+    ctx.strokeStyle="rgba(212,175,55,.55)"; ctx.lineWidth=1.5;
+    ctx.strokeRect(54,54,W-108,H-108);
+    [[54,54],[W-54,54],[54,H-54],[W-54,H-54]].forEach(function(p){ star(ctx,p[0],p[1],16,"#d4af37"); });
+
+    ctx.textAlign="center"; ctx.textBaseline="alphabetic";
+
+    ctx.fillStyle="#f3d98b"; ctx.font="600 30px Georgia, serif";
+    ctx.fillText(x.cardKicker.toUpperCase().split("").join("  "), cx, 168);
+
+    ctx.fillStyle="#c9b992"; ctx.font="italic 40px Georgia, serif";
+    ctx.fillText(x.cardFor, cx, 246);
+
+    var nameSize = state.name.length>14 ? 74 : 96;
+    ctx.fillStyle="#fff3cf"; ctx.font="700 "+nameSize+"px Georgia, serif";
+    drawWrapped(ctx, state.name, cx, 246+nameSize+18, 880, nameSize+8);
+
+    var y = 470;
+    ctx.strokeStyle="rgba(212,175,55,.8)"; ctx.lineWidth=2;
+    ctx.beginPath(); ctx.moveTo(cx-260,y); ctx.lineTo(cx-44,y); ctx.moveTo(cx+44,y); ctx.lineTo(cx+260,y); ctx.stroke();
+    star(ctx,cx,y,18,"#d4af37");
+
+    ctx.fillStyle="#c9b992"; ctx.font="600 28px Georgia, serif";
+    ctx.fillText(x.wordLabel.toUpperCase().split("").join("  "), cx, y+74);
+
+    var word=POOLS.word[L][r.word];
+    var wSize = word.length>11 ? 104 : 138;
+    var wg=ctx.createLinearGradient(0,y+90,0,y+90+wSize);
+    wg.addColorStop(0,"#fff6d8"); wg.addColorStop(.5,"#f3d98b"); wg.addColorStop(1,"#a37f22");
+    ctx.fillStyle=wg; ctx.font="italic 700 "+wSize+"px Georgia, serif";
+    ctx.fillText(word, cx, y+96+wSize);
+
+    /* cocktail glass */
+    var gy=y+96+wSize+56;
+    ctx.strokeStyle="#d4af37"; ctx.lineWidth=5; ctx.lineCap="round";
+    ctx.beginPath();
+    ctx.moveTo(cx-105,gy); ctx.lineTo(cx+105,gy);
+    ctx.quadraticCurveTo(cx+96,gy+96,cx,gy+104);
+    ctx.quadraticCurveTo(cx-96,gy+96,cx-105,gy);
+    ctx.stroke();
+    ctx.fillStyle="rgba(212,175,55,.4)";
+    ctx.beginPath();
+    ctx.moveTo(cx-92,gy+16); ctx.lineTo(cx+92,gy+16);
+    ctx.quadraticCurveTo(cx+84,gy+84,cx,gy+90);
+    ctx.quadraticCurveTo(cx-84,gy+84,cx-92,gy+16);
+    ctx.fill();
+    [[-34,44,6],[16,30,5],[44,58,6],[-6,66,4]].forEach(function(b){
+      ctx.beginPath(); ctx.arc(cx+b[0],gy+b[1],b[2],0,Math.PI*2);
+      ctx.fillStyle="#f3d98b"; ctx.fill();
+    });
+    ctx.beginPath(); ctx.moveTo(cx,gy+104); ctx.lineTo(cx,gy+196);
+    ctx.moveTo(cx-58,gy+214); ctx.lineTo(cx+58,gy+214); ctx.stroke();
+    star(ctx,cx+118,gy-16,20,"#f3d98b");
+
+    /* facts 2x2 */
+    var fy=gy+262, fw=428, fh=238, gap=24, fx0=cx-fw-gap/2;
+    var facts=[
+      [x.numLabel, String(r.num), true],
+      [x.cocktailLabel, POOLS.cocktail[L][r.cocktail], false],
+      [x.strengthLabel, POOLS.strength[L][r.strength], false],
+      [x.goalLabel, POOLS.goal[L][r.goal], false]
+    ];
+    facts.forEach(function(f,i){
+      var fx=fx0+(i%2)*(fw+gap), fyy=fy+Math.floor(i/2)*(fh+gap);
+      ctx.fillStyle="rgba(0,0,0,.38)";
+      ctx.strokeStyle="rgba(212,175,55,.45)"; ctx.lineWidth=2;
+      ctx.beginPath();
+      if (ctx.roundRect) ctx.roundRect(fx,fyy,fw,fh,26); else ctx.rect(fx,fyy,fw,fh);
+      ctx.fill(); ctx.stroke();
+      ctx.fillStyle="#f3d98b"; ctx.font="600 24px Georgia, serif";
+      drawWrapped(ctx, f[0].toUpperCase(), fx+fw/2, fyy+52, fw-56, 30);
+      if (f[2]){
+        ctx.fillStyle="#fff3cf"; ctx.font="700 104px Georgia, serif";
+        ctx.fillText(f[1], fx+fw/2, fyy+186);
+      } else {
+        ctx.fillStyle="#f6ecd4"; ctx.font="40px Georgia, serif";
+        drawWrapped(ctx, f[1], fx+fw/2, fyy+118, fw-64, 50);
+      }
+    });
+
+    var py=fy+2*fh+gap+76;
+    ctx.fillStyle="#f1e3bd"; ctx.font="italic 44px Georgia, serif";
+    drawWrapped(ctx, "“"+POOLS.phrase[L][r.phrase]+"”", cx, py, 860, 60);
+
+    ctx.fillStyle="#c9b992"; ctx.font="600 27px Georgia, serif";
+    ctx.fillText("✦  DIGITAL CREATOR LAB  ✦", cx, H-104);
+
+    return c;
+  }
+
+  function canvasBlob(cb){
+    var c=makeCanvas();
+    if (c.toBlob) c.toBlob(cb,"image/png");
+    else cb(null);
+  }
+  function fileName(){
+    var clean=state.name.trim().toLowerCase().replace(/[^a-z0-9àèéìòù]+/gi,"-").replace(/^-+|-+$/g,"")||"stella";
+    return "il-tuo-2027-con-stella-"+clean+".png";
+  }
+  function captionText(){
+    return t().caption(state.name, POOLS.word[state.lang][state.result.word], state.result.num);
+  }
+  function copyText(text, okMsg){
+    function done(){ toast(okMsg); }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, function(){ fallback(); });
+    } else fallback();
+    function fallback(){
+      var ta=document.createElement("textarea");
+      ta.value=text; ta.style.position="fixed"; ta.style.opacity="0";
+      document.body.appendChild(ta); ta.select();
+      try{ document.execCommand("copy"); }catch(e){}
+      document.body.removeChild(ta); done();
+    }
+  }
+
+  /* Prepare the PNG as soon as the card exists, so tapping Condividi can
+     call navigator.share synchronously: phones (iOS especially) and
+     sandboxed previews refuse a share that starts after an async step. */
+  function clearShareFile(){
+    state.shareFile = null;
+    if (state.shareUrl) URL.revokeObjectURL(state.shareUrl);
+    state.shareUrl = null;
+  }
+  function prepareShareFile(){
+    if (!state.result) return;
+    clearShareFile();
+    canvasBlob(function(blob){
+      if (!blob) return;
+      try{ state.shareFile = new File([blob], fileName(), {type:"image/png"}); }
+      catch(e){ state.shareFile = null; }
+      if (state.shareUrl) URL.revokeObjectURL(state.shareUrl);
+      state.shareUrl = URL.createObjectURL(blob);
+      $("shareImg").src = state.shareUrl;
+    });
+  }
+
+  function downloadCard(){
+    function save(url){
+      var a=document.createElement("a");
+      a.href=url; a.download=fileName();
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      toast(t().toastDownload);
+    }
+    if (state.shareUrl){ save(state.shareUrl); return; }
+    canvasBlob(function(blob){
+      if (!blob) return;
+      var url=URL.createObjectURL(blob);
+      save(url);
+      setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
+    });
+  }
+
+  /* Visible fallback whenever the native share sheet is unavailable or
+     blocked: the card itself (long-press to save), download, caption, WhatsApp. */
+  function openShareSheet(){
+    var x=t();
+    $("shareSheetTitle").textContent = x.shareSheetTitle;
+    $("shareSheetText").textContent = x.shareSheetText;
+    $("shareDownloadBtn").textContent = x.download;
+    $("shareCopyBtn").textContent = x.copy;
+    $("shareWhatsApp").textContent = x.shareWhatsApp;
+    $("shareWhatsApp").href = "https://wa.me/?text=" + encodeURIComponent(captionText());
+    $("shareClose").textContent = x.close;
+    $("shareImg").alt = x.shareTitle + " — " + state.name;
+    if (state.shareUrl) $("shareImg").src = state.shareUrl;
+    else prepareShareFile();
+    $("shareOverlay").hidden = false;
+  }
+
+  /* ---------- events ---------- */
+  $("lang").addEventListener("change", function(){
+    state.lang = this.value;
+    applyLang();
+  });
+
+  $("startBtn").addEventListener("click", function(){
+    var name = $("name").value.trim().replace(/\s+/g," ");
+    if (!name){
+      $("nameError").textContent = t().nameError;
+      $("name").focus();
+      return;
+    }
+    $("nameError").textContent = "";
+    state.name = name.charAt(0).toUpperCase()+name.slice(1);
+    state.q = 0;
+    renderQuiz();
+    show("quiz");
+  });
+  $("name").addEventListener("keydown", function(e){
+    if (e.key==="Enter"){ e.preventDefault(); $("startBtn").click(); }
+  });
+
+  $("backBtn").addEventListener("click", function(){
+    if (state.q>0){ state.q--; renderQuiz(); }
+    else show("home");
+  });
+  $("nextBtn").addEventListener("click", function(){
+    if (state.answers[state.q]===null) return;
+    if (state.q<QUESTIONS.length-1){ state.q++; renderQuiz(); }
+    else{
+      state.result = computeResult();
+      renderResult();
+      show("result");
+    }
+  });
+
+  $("downloadBtn").addEventListener("click", downloadCard);
+
+  $("shareBtn").addEventListener("click", function(){
+    /* Synchronous, inside the tap: no async step before navigator.share. */
+    if (!navigator.share){ openShareSheet(); return; }
+    var data = { title:t().shareTitle, text:captionText() };
+    try{
+      if (state.shareFile && navigator.canShare && navigator.canShare({files:[state.shareFile]})){
+        data.files = [state.shareFile];
+      }
+    }catch(e){}
+    var attempt;
+    try{ attempt = navigator.share(data); }
+    catch(e){ openShareSheet(); return; }
+    if (attempt && attempt.catch){
+      attempt.catch(function(err){
+        /* AbortError = the person closed the sheet themselves: stay quiet.
+           Anything else (blocked in a preview, not allowed) gets the
+           visible fallback instead of silently doing nothing. */
+        if (!err || err.name !== "AbortError") openShareSheet();
+      });
+    }
+  });
+
+  $("shareDownloadBtn").addEventListener("click", downloadCard);
+  $("shareCopyBtn").addEventListener("click", function(){
+    copyText(captionText(), t().toastCopy);
+  });
+  $("shareClose").addEventListener("click", function(){ $("shareOverlay").hidden=true; });
+  $("shareOverlay").addEventListener("click", function(e){
+    if (e.target===this) this.hidden=true;
+  });
+
+  $("copyBtn").addEventListener("click", function(){
+    copyText(captionText(), t().toastCopy);
+  });
+
+  $("redoBtn").addEventListener("click", function(){
+    state.answers=[null,null,null,null,null];
+    state.q=0; state.result=null; clearShareFile();
+    renderQuiz();
+    show("quiz");
+  });
+
+  $("homeBtn").addEventListener("click", function(){ show("home"); });
+  $("resetBtn").addEventListener("click", function(){
+    state.name=""; state.answers=[null,null,null,null,null];
+    state.q=0; state.result=null; clearShareFile();
+    $("name").value=""; $("nameError").textContent="";
+    show("home");
+    toast(t().toastReset);
+  });
+
+  $("guideBtn").addEventListener("click", function(){ $("guideOverlay").hidden=false; });
+  $("guideClose").addEventListener("click", function(){ $("guideOverlay").hidden=true; });
+  $("guideOverlay").addEventListener("click", function(e){
+    if (e.target===this) this.hidden=true;
+  });
+  document.addEventListener("keydown", function(e){
+    if (e.key==="Escape"){ $("guideOverlay").hidden=true; $("shareOverlay").hidden=true; }
+  });
+
+  applyLang();
+  show("home");
+})();
+</script>
+</body>
+</html>
